@@ -1,13 +1,17 @@
-import streamlit as st
-import pandas as pd
+from pathlib import Path
+
 import joblib
+import pandas as pd
 import plotly.express as px
+import streamlit as st
+
+HERE = Path(__file__).parent
 
 # Load the pre-trained model
-model = joblib.load('employee_attrition_model.joblib')
+model = joblib.load(HERE / 'employee_attrition_model.joblib')
 
 # Load the dataset
-df = pd.read_csv('data/IBM_HR_Analytics_Employee_Attrition.csv')
+df = pd.read_csv(HERE / 'data/IBM_HR_Analytics_Employee_Attrition.csv')
 
 def main():
     st.title('Employee Attrition Prediction Dashboard')
@@ -67,7 +71,7 @@ def main():
     # Create input fields
     input_data = {}
     for feature in prediction_features:
-        if df[feature].dtype == 'object':
+        if not pd.api.types.is_numeric_dtype(df[feature]):
             input_data[feature] = st.selectbox(f'Select {feature}', df[feature].unique())
         else:
             input_data[feature] = st.slider(
@@ -88,7 +92,8 @@ def main():
 
         # Display prediction
         st.subheader('Prediction Results')
-        if prediction[0] == 1: 
+        st.metric('Probability of leaving', f"{prediction_proba[0][1]:.0%}")
+        if prediction[0] == 1:
             st.error('This employee is likely to leave.')
         else:
             st.success('This employee is likely to stay.')
