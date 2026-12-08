@@ -13,6 +13,7 @@ The current model is tuned to **catch leavers** (recall), because missing someon
 
 ## Run
 ```bash
+git clone https://github.com/Nseconds/employee_attrition_analysis.git
 cd employee_attrition_analysis
 pip install -r requirements.txt
 python train.py          # optional: retrain and print the test report
@@ -25,4 +26,7 @@ Tested on Python 3.13 with the versions in `requirements.txt`.
 - Prediction form for one employee, with the probability of leaving
 
 ## Data
-IBM HR Analytics Employee Attrition & Performance (fictional data created by IBM data scientists), in `employee_attrition_analysis/data/`.
+IBM HR Analytics Employee Attrition & Performance (fictional data created by IBM data scientists), in `data/`.
+
+## License
+MIT. See [LICENSE](LICENSE).
